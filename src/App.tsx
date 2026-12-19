@@ -1,43 +1,102 @@
+import { useEffect, useState } from 'react';
+import { AppShell } from './components/layout/AppShell';
+import { CreateRoadmapScreen } from './screens/CreateRoadmapScreen';
+import { LearningPathScreen } from './screens/LearningPathScreen';
+import { MicroLessonScreen } from './screens/MicroLessonScreen';
+import { OnboardingScreen } from './screens/OnboardingScreen';
+import { ProfileScreen } from './screens/ProfileScreen';
+import { RoadmapsLibraryScreen } from './screens/RoadmapsLibraryScreen';
+import { AppProvider, useAppState } from './state/AppContext';
+import type { AppTab, LessonNode, ThemeMode } from './types/domain';
+
+function LumiApp() {
+  const { workspace, activeRoadmap, setActiveRoadmap, markExplorerVisited } = useAppState();
+  const [activeTab, setActiveTab] = useState<AppTab>('path');
+  const [activeLessonNode, setActiveLessonNode] = useState<LessonNode | null>(null);
+  const [theme, setTheme] = useState<ThemeMode>('dark');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [theme]);
+
+  if (!workspace.profile.onboardingCompleted) {
+    return <OnboardingScreen onFinish={() => setActiveTab('explore')} />;
+  }
+
+  if (activeLessonNode) {
+    return (
+      <MicroLessonScreen
+        roadmap={activeRoadmap}
+        node={activeLessonNode}
+        onExit={() => setActiveLessonNode(null)}
+        onComplete={() => setActiveLessonNode(null)}
+      />
+    );
+  }
+
+  function handleSelectTab(tab: AppTab) {
+    setActiveTab(tab);
+    if (tab === 'explore') {
+      markExplorerVisited();
+    }
+  }
+
+  return (
+    <AppShell
+      activeTab={activeTab}
+      onSelectTab={handleSelectTab}
+      roadmaps={workspace.roadmaps}
+      activeRoadmap={activeRoadmap}
+      onSelectRoadmap={(roadmapId) => {
+        setActiveRoadmap(roadmapId);
+        setActiveTab('path');
+      }}
+      streakDays={workspace.streakDays}
+      xp={workspace.xp}
+      minutesToday={workspace.minutesToday}
+      dailyGoalMinutes={workspace.profile.dailyGoalMinutes}
+      theme={theme}
+      onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+      showStatsHeader={activeTab === 'path'}
+    >
+      {activeTab === 'path' && (
+        <LearningPathScreen
+          onStartLesson={(node) => setActiveLessonNode(node)}
+          onExploreSuggestions={() => handleSelectTab('explore')}
+        />
+      )}
+
+      {activeTab === 'explore' && (
+        <CreateRoadmapScreen onRoadmapCreated={() => setActiveTab('path')} />
+      )}
+
+      {activeTab === 'roadmaps' && (
+        <RoadmapsLibraryScreen
+          onOpenRoadmap={(roadmapId) => {
+            setActiveRoadmap(roadmapId);
+            setActiveTab('path');
+          }}
+          onCreateNew={() => handleSelectTab('explore')}
+        />
+      )}
+
+      {activeTab === 'profile' && (
+        <ProfileScreen onRestartOnboarding={() => setActiveTab('path')} />
+      )}
+    </AppShell>
+  );
+}
+
 export function App() {
   return (
-    <main className="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex items-center justify-center p-lg">
-      <section className="max-w-md w-full p-xl rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center text-center gap-lg">
-        <div className="w-24 h-24 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-amber-glow/50 overflow-hidden">
-          <img
-            src="/assets/lumi-mascot.png"
-            alt="Lumi"
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <div className="flex flex-col gap-xs">
-          <span className="font-label text-label-sm text-amber-glow uppercase tracking-wider">
-            Módulo 1 · Bootstrap listo
-          </span>
-          <h1 className="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface">
-            Lumi — LampAcademy
-          </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Vite, React, TypeScript y Tailwind CSS configurados con los tokens del sistema de diseño Lumi.
-          </p>
-        </div>
-
-        <div className="w-full flex flex-wrap items-center justify-center gap-sm font-mono text-mono-md">
-          <span className="px-md py-xs rounded-full bg-amber-glow text-on-amber-glow">
-            #FFB830
-          </span>
-          <span className="px-md py-xs rounded-full bg-success text-on-success">
-            #4ADE80
-          </span>
-          <span className="px-md py-xs rounded-full bg-dark-background text-dark-on-background border border-dark-outline-variant">
-            #121317
-          </span>
-          <span className="px-md py-xs rounded-full bg-light-background text-light-on-background border border-light-outline-variant">
-            #FAF8FE
-          </span>
-        </div>
-      </section>
-    </main>
+    <AppProvider>
+      <LumiApp />
+    </AppProvider>
   );
 }
 
