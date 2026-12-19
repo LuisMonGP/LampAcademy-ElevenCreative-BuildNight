@@ -1,5 +1,7 @@
 # Lumi — LampAcademy
 
+![Banner de LampAcademy mostrando el camino de aprendizaje gamificado, onda de voz y la mascota](docs/assets/banner.jpg)
+
 Aplicación web responsive de aprendizaje gamificado construida para el **ElevenCreative BuildNight**. Reutiliza las pantallas y tokens de diseño exportados desde Stitch (`web/` y `mobile/`) sobre React, TypeScript, Vite y Tailwind CSS.
 
 El estado se guarda en `localStorage` bajo la clave `lumi.state.v1`, estructurado por `userId` para que hoy funcione con un perfil local único sin login y pueda crecer a múltiples perfiles más adelante.
