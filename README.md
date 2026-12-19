@@ -1,110 +1,76 @@
-# Lumi — LampAcademy
+# LampAcademy
 
 ![Banner de LampAcademy mostrando el camino de aprendizaje gamificado, onda de voz y la mascota](docs/assets/banner.jpg)
 
-Aplicación web responsive de aprendizaje gamificado construida para el **ElevenCreative BuildNight**. Reutiliza las pantallas y tokens de diseño exportados desde Stitch (`web/` y `mobile/`) sobre React, TypeScript, Vite y Tailwind CSS.
+Asistente web de aprendizaje gamificado (desktop y móvil) construido para el **ElevenCreative BuildNight**. Combina rutas personalizadas por tema, micro-lecciones con quizzes, progreso por nodos y tutoría con voz mediante **ElevenLabs**.
 
-El estado se guarda en `localStorage` bajo la clave `lumi.state.v1`, estructurado por `userId` para que hoy funcione con un perfil local único sin login y pueda crecer a múltiples perfiles más adelante.
+## Características principales
 
-## Qué incluye hoy
+- **Configuración inicial personalizada:** selección de la **Voz del Maestro IA** (ElevenLabs, OpenAI o Edge; tono Cálido, Enérgico o Sereno; velocidad `0.9x`, `1.0x` o `1.2x` con vista previa), perfil y edad, intereses y meta diaria de estudio.
+- **Creación de rutas a medida:** genera un camino de aprendizaje para cualquier tema eligiendo entre **objetivo corto** o **meta larga**, con sugerencias basadas en los temas que vienes investigando y tus intereses.
+- **Camino de aprendizaje interactivo:** nodos secuenciales (completados, lección activa, bloqueados y cofre de recompensa), anillo de meta diaria, racha y XP.
+- **Micro-lecciones con quiz y voz:** preguntas con pistas guiadas que puedes escuchar con la voz elegida, retroalimentación inmediata y desbloqueo automático del siguiente nodo.
+- **Biblioteca y logros:** separa las rutas activas de las completadas al 100%, guarda tu biblioteca personal y desbloquea medallas al avanzar.
+- **Persistencia local:** guarda perfil, preferencias de voz, progreso y biblioteca en `localStorage` sin necesidad de registro.
 
-- **Onboarding en 4 pasos:** empieza en **Voz del Maestro IA** (proveedor ElevenLabs por defecto, OpenAI o Edge; tono Cálido, Enérgico o Sereno; velocidad 0.9x, 1.0x o 1.2x; vista previa con degradación a texto) y sigue con edad/perfil (`1a`), intereses (`1b`) y meta diaria (`1c`).
-- **Creación de rutas (`Explorar IA`):** permite elegir entre **objetivo corto** (3 nodos) o **meta larga** (5 nodos) y sugiere temas a partir de lo que el usuario viene investigando y sus intereses. La generación vive detrás de la interfaz `RoadmapGenerator` en `src/services/roadmapGenerator.ts`, con plantillas determinísticas locales y un adaptador LLM opcional sin implementar.
-- **Camino de aprendizaje (`Ruta`):** nodos secuenciales (completado, activo con Lumi, bloqueado y cofre de recompensa), anillo de meta diaria y acceso directo a recursos extra.
-- **Micro-lecciones con quiz:** pregunta con pista de Lumi (con botón para escucharla usando la preferencia de voz guardada), opciones múltiples, suma de XP y minutos diarios, y desbloqueo automático del siguiente nodo.
-- **Biblioteca y logros (`Mis Roadmaps` y `Perfil/Logros`):** separa las rutas en curso de las completadas al 100%, muestra medallas desbloqueadas y permite editar tanto el onboarding como la voz del maestro.
-- **Proxy de voz ElevenLabs (`/api/tts`):** disponible en desarrollo por middleware de Vite (`vite.config.ts`) y en producción como función serverless de Vercel (`api/tts.ts`). Lee `ELEVENLABS_API_KEY` solo en servidor y devuelve `503 { "fallback": "text" }` si falta la clave.
+## Stack
 
-## Cómo correrlo en local
+- **Frontend:** React, TypeScript, Vite y Tailwind CSS
+- **Gestor de paquetes:** `pnpm`
+- **Voz:** proxy `/api/tts` para ElevenLabs (con degradación automática a texto o voz del navegador si no hay API key)
 
-Requiere Node.js y **pnpm** (no usar `npm` ni `yarn`).
+## Instalación y uso local
+
+Requiere Node.js y `pnpm`.
 
 ```bash
-git checkout feat/lumi-app
 pnpm install
-cp .env.example .env.local   # opcional, solo si vas a probar voz con ElevenLabs
+cp .env.example .env.local   # opcional, para activar síntesis de voz con ElevenLabs
 pnpm dev
 ```
 
-Scripts disponibles en `package.json`:
-
-| Comando | Qué hace |
+| Script | Descripción |
 | :--- | :--- |
-| `pnpm dev` | Levanta Vite en `http://localhost:5173` con el middleware `/api/tts` |
-| `pnpm typecheck` | Corre `tsc --noEmit` en modo estricto |
+| `pnpm dev` | Inicia el servidor de desarrollo en `http://localhost:5173` |
+| `pnpm typecheck` | Verifica tipos con TypeScript |
 | `pnpm build` | Genera el build de producción en `dist/` |
-| `pnpm preview` | Sirve `dist/` en local |
+| `pnpm preview` | Previsualiza el build de producción en local |
 
 ## Variables de entorno
 
-Las variables reales van en `.env.local` (ignorado por git) o en el panel del proveedor de hosting. `.env.example` solo trae nombres vacíos:
+Las credenciales nunca se guardan en el repositorio. Para habilitar voz con ElevenLabs en local, crea `.env.local` a partir de `.env.example`:
 
 ```env
 ELEVENLABS_API_KEY=
 ELEVENLABS_VOICE_ID=
 ```
 
-Sin `ELEVENLABS_API_KEY`, la app funciona igual. Al probar una voz o pista, ElevenLabs degrada a modo texto y el proveedor `Edge` usa `speechSynthesis` del navegador cuando está disponible.
+Si `ELEVENLABS_API_KEY` no está definida, la aplicación sigue funcionando con normalidad en modo texto.
 
-## Despliegue en Vercel
-
-El repo ya incluye `vercel.json` (build con `pnpm`, salida en `dist/` y rewrites SPA que respetan `/api/*`) y la función `api/tts.ts`.
-
-1. Importar `LuisMonGP/LampAcademy-ElevenCreative-BuildNight` en [vercel.com/new](https://vercel.com/new).
-2. Elegir la rama `feat/lumi-app` (o mergear primero a `main` por PR).
-3. Opcionalmente cargar `ELEVENLABS_API_KEY` y `ELEVENLABS_VOICE_ID` en **Project Settings → Environment Variables**.
-
-## Estructura del repositorio
+## Estructura del proyecto
 
 ```text
-api/
-  tts.ts                       # Proxy serverless de ElevenLabs para Vercel
-docs/
-  verificacion-pendiente.md    # Checklist de pruebas pendientes en entorno con red
-public/assets/
-  lumi-mascot.png              # Mascota consolidada desde los exports de Stitch
+api/               # Función serverless /api/tts para síntesis de voz
+public/assets/     # Recursos estáticos
 src/
-  components/
-    layout/                    # AppShell, Sidebar (desktop), BottomNav (mobile), StatsHeader
-    path/                      # PathNode, DailyGoalCard
-    ui/                        # ProgressBar
-    voice/                     # VoiceSettingsPanel (reutilizable en onboarding y perfil)
-  data/                        # Catálogo de intereses y roadmaps semilla
-  screens/                     # Onboarding, CreateRoadmap, LearningPath, MicroLesson, RoadmapsLibrary, Profile
-  services/
-    roadmapGenerator.ts        # Interfaz RoadmapGenerator + implementación local
-    voice/voiceService.ts      # Cliente para /api/tts, speechSynthesis y fallback a texto
-  state/                       # storage.ts (localStorage por userId) y AppContext.tsx
-  types/domain.ts              # Tipos de dominio
-web/                           # Pantallas desktop de referencia exportadas de Stitch (1a a 6)
-mobile/                        # Pantallas mobile de referencia exportadas de Stitch (1a a 6)
+  components/      # Layout responsive (sidebar/bottom nav), camino, progreso y voz
+  data/            # Catálogo de intereses y rutas iniciales
+  screens/         # Onboarding, Explorar IA, Ruta, Micro-lección, Biblioteca y Perfil
+  services/        # Generador de roadmaps y cliente de voz
+  state/           # Estado global y persistencia en localStorage
+  types/           # Tipos de dominio
+web/               # Pantallas desktop de referencia
+mobile/            # Pantallas móviles de referencia
 ```
 
-## Sistema de diseño Lumi
+## Sistema de diseño
 
-Los tokens de `tailwind.config.ts` salen directamente de los `code.html` de Stitch:
+- **Colores:** `amber-glow` (`#FFB830`), `success` (`#4ADE80`), fondo oscuro (`#121317`) y fondo claro (`#FAF8FE`).
+- **Tipografía:** `Plus Jakarta Sans` (títulos), `Rubik` (texto y etiquetas), `Geist Mono` (métricas y contadores).
+- **Iconografía:** `Material Symbols Outlined`.
+- **Temas:** modo oscuro por defecto con cambio a modo claro.
 
-- **Colores principales:** `amber-glow` (`#FFB830`), `success` (`#4ADE80`), `dark-background` (`#121317`), `light-background` (`#FAF8FE`).
-- **Tipografía:** `Plus Jakarta Sans` (display/títulos), `Rubik` (cuerpo/labels), `Geist Mono` (números y badges).
-- **Iconos:** `Material Symbols Outlined`.
-- **Tema:** modo oscuro por defecto con cambio a modo claro desde el sidebar (desktop) o el header (mobile).
+## Próximos pasos
 
-## Referencia de pantallas Stitch
-
-Las carpetas `web/` y `mobile/` se mantienen intactas como referencia visual:
-
-| Pantalla | Desktop (`web/`) | Mobile (`mobile/`) |
-| :--- | :--- | :--- |
-| Onboarding: Edad y Perfil | `1a._onboarding_edad_y_perfil_desktop/` | `1a._onboarding_edad_y_perfil/` |
-| Onboarding: Intereses | `1b._onboarding_intereses_desktop/` | `1b._onboarding_intereses/` |
-| Onboarding: Meta Diaria | `1c._onboarding_meta_diaria_desktop/` | `1c._onboarding_meta_diaria/` |
-| Bienvenida IA y Creación de Ruta | `2._bienvenida_ia_y_creaci_n_de_ruta_desktop/` | `2._bienvenida_ia_y_creaci_n_de_ruta/` |
-| Camino de Aprendizaje | `3._camino_de_aprendizaje_desktop/` | `3._camino_de_aprendizaje/` |
-| Mis Roadmaps y Logros | `4._mis_roadmaps_y_logros_desktop/` | `4._mis_roadmaps_y_logros/` |
-| Micro-lección Interactiva | `5._micro_lecci_n_interactiva_desktop/` | `5._micro_lecci_n_interactiva/` |
-| Voz del Maestro IA | `6._voz_del_maestro_ia_desktop/` | `6._voz_del_maestro_ia/` |
-
-## Pendientes
-
-- **Verificación local con red:** la rama se preparó en un entorno sin DNS a `registry.npmjs.org`. Falta correr `pnpm install`, `pnpm typecheck`, `pnpm build`, el chequeo visual (`1280×800` y `390×844`) y la prueba de `/api/tts` detallados en [docs/verificacion-pendiente.md](docs/verificacion-pendiente.md).
-- **Pestaña de voz del agente (ElevenLabs):** pendiente como módulo de cierre para conversación guiada por voz sobre quizzes y pistas.
+- Pestaña conversacional del agente de voz con ElevenLabs para practicar quizzes en diálogo continuo.
+- Integración opcional de generación dinámica de rutas y quizzes con LLM.
