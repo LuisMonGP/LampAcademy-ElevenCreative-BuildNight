@@ -1,0 +1,22 @@
+# LampAcademy — ElevenCreative BuildNight (Lumi Design System)
+
+Web design system and desktop UI screens for **Lumi / LampAcademy**, exported from Stitch for the ElevenCreative BuildNight project.
+
+## Screens Included
+
+| Folder | Screen | Entry File |
+| :--- | :--- | :--- |
+| `1a._onboarding_edad_y_perfil_desktop/` | Onboarding: Edad y Perfil (Desktop) | `code.html` |
+| `1b._onboarding_intereses_desktop/` | Onboarding: Intereses (Desktop) | `code.html` |
+| `1c._onboarding_meta_diaria_desktop/` | Onboarding: Meta Diaria (Desktop) | `code.html` |
+| `2._bienvenida_ia_y_creaci_n_de_ruta_desktop/` | Bienvenida IA y Creación de Ruta (Desktop) | `code.html` (+ `images/image_1.png`) |
+| `3._camino_de_aprendizaje_desktop/` | Camino de Aprendizaje (Desktop) | `code.html` (+ `images/image_1.png`) |
+| `4._mis_roadmaps_y_logros_desktop/` | Mis Roadmaps y Logros (Desktop) | `code.html` |
+| `5._micro_lecci_n_interactiva_desktop/` | Micro-lección Interactiva (Desktop) | `code.html` (+ `images/image_1.png`) |
+
+## Design Tokens Summary
+
+Each `code.html` includes the embedded Tailwind CSS configuration (`tailwind.config`) with:
+- **Theme**: Dark mode (`class="dark"`) and Light mode color tokens (`amber-glow: #FFB830`, `success: #4ADE80`, `dark-background: #121317`, `light-background: #FAF8FE`, surface containers, etc.).
+- **Typography**: `Plus Jakarta Sans` (display/headline/title), `Rubik` (body/label), `Geist Mono` (mono).
+- **Spacing & Radii**: `xs`–`2xl` spacing scale and `sm` (`12px`) to `xl` (`24px`) border radii.

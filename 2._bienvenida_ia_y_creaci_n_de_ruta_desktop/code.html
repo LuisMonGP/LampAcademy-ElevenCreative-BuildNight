@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida IA y Creación de Ruta (Desktop) — Lumi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-glow': '#FFB830',
+        'on-amber-glow': '#281900',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'light-primary': '#7E5700',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFB830',
+        'light-on-primary-container': '#281900',
+        'light-secondary': '#775927',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCD496',
+        'light-on-secondary-container': '#281900',
+        'light-tertiary': '#00687B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1FD7FD',
+        'light-on-tertiary-container': '#001F27',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FAF8FE',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FAF8FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F8',
+        'light-surface-container': '#EEEDF3',
+        'light-surface-container-high': '#E9E7ED',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B1F',
+        'light-on-surface-variant': '#514534',
+        'light-outline': '#837561',
+        'light-outline-variant': '#D5C4AD',
+        'dark-primary': '#FFDCA8',
+        'dark-on-primary': '#432C00',
+        'dark-primary-container': '#FFB830',
+        'dark-on-primary-container': '#281900',
+        'dark-secondary': '#E7C184',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#5F4414',
+        'dark-on-secondary-container': '#FFDEAD',
+        'dark-tertiary': '#ACEBFF',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#1FD7FD',
+        'dark-on-tertiary-container': '#001F27',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E3E2E7',
+        'dark-on-surface-variant': '#B8B6BD',
+        'dark-outline': '#8E8D94',
+        'dark-outline-variant': '#343439',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500;600&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Desktop Left Sidebar -->
+    <aside class="w-64 min-h-[1024px] shrink-0 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm px-sm">
+          <span class="w-3 h-3 rounded-full bg-amber-glow"></span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Lumi IA</span>
+        </div>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ruta</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-lg bg-amber-glow text-on-amber-glow">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explorar IA</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Mis Roadmaps</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">emoji_events</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Perfil/Logros</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Daily Goal Summary -->
+      <div class="p-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-headline-md text-amber-glow" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">12 días</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">20 min/día</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Desktop Workspace -->
+    <main class="flex-1 p-2xl flex items-center justify-center">
+      <div class="max-w-3xl w-full flex flex-col gap-xl">
+
+        <!-- Mascot + Friendly Speech Bubble -->
+        <section class="flex items-center gap-xl p-xl rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="relative shrink-0">
+            <div class="w-36 h-36 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-amber-glow/40 p-xs overflow-hidden flex items-center justify-center">
+              <img src="images/image_1.png" alt="Lumi, tu compañero de aprendizaje IA" class="w-full h-full object-cover rounded-full">
+            </div>
+            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-sm py-xs rounded-full bg-amber-glow text-on-amber-glow font-label text-label-sm whitespace-nowrap">Guía IA</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-amber-glow uppercase tracking-wider">Nuevo Roadmap</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              &#34;¡Hola! ¿Qué tema de tu escuela o universidad vamos a dominar hoy?&#34;
+            </h1>
+          </div>
+        </section>
+
+        <!-- Prompt Input & Suggestions -->
+        <section class="flex flex-col gap-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Escribe cualquier tema, materia o examen
+            </span>
+            <div class="flex flex-col gap-sm p-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline-variant dark:border-dark-outline-variant focus-within:border-amber-glow transition-colors duration-state-change ease-state-change">
+              <div class="flex items-start gap-md">
+                <span class="material-symbols-outlined text-headline-md text-amber-glow pt-xs" aria-hidden="true">auto_awesome</span>
+                <textarea id="topic-prompt" rows="3" placeholder="Ej. Cálculo integral, Fundamentos de Finanzas, SQL desde cero..." class="w-full bg-transparent border-none p-0 text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0 resize-none">Cálculo integral: técnicas de integración y áreas</textarea>
+              </div>
+              <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Se adaptará automáticamente a sesiones de 20 min
+                </span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">mic</span>
+              </div>
+            </div>
+          </label>
+
+          <!-- AI Quick Suggestions -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Sugerencias según tus intereses
+            </span>
+            <div class="flex flex-wrap gap-sm">
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" type="button" class="suggestion-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-amber-glow transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg text-amber-glow" aria-hidden="true">calculate</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Cálculo integral</span>
+              </button>
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" type="button" class="suggestion-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-amber-glow transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg text-amber-glow" aria-hidden="true">database</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">SQL desde cero</span>
+              </button>
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" type="button" class="suggestion-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-amber-glow transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg text-amber-glow" aria-hidden="true">account_balance</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Fundamentos de Finanzas</span>
+              </button>
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" type="button" class="suggestion-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-amber-glow transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg text-amber-glow" aria-hidden="true">design_services</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Sistemas de Diseño UI</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary CTA -->
+        <div class="flex justify-end">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-xl bg-amber-glow text-on-amber-glow font-label transition-transform duration-state-change ease-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Generar roadmap personalizado</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    const promptInput = document.getElementById('topic-prompt');
+    document.querySelectorAll('.suggestion-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const text = chip.querySelector('[data-design-text-token]').textContent.trim();
+        promptInput.value = text;
+        promptInput.focus();
+      });
+    });
+  </script>
+
+
+</body></html>
