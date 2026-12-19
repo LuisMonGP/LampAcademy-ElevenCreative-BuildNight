@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding Intereses — Lumi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-glow': '#FFB830',
+        'on-amber-glow': '#281900',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'light-primary': '#7E5700',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFB830',
+        'light-on-primary-container': '#281900',
+        'light-secondary': '#775927',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCD496',
+        'light-on-secondary-container': '#281900',
+        'light-tertiary': '#00687B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1FD7FD',
+        'light-on-tertiary-container': '#001F27',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FAF8FE',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FAF8FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F8',
+        'light-surface-container': '#EEEDF3',
+        'light-surface-container-high': '#E9E7ED',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B1F',
+        'light-on-surface-variant': '#514534',
+        'light-outline': '#837561',
+        'light-outline-variant': '#D5C4AD',
+        'dark-primary': '#FFDCA8',
+        'dark-on-primary': '#432C00',
+        'dark-primary-container': '#FFB830',
+        'dark-on-primary-container': '#281900',
+        'dark-secondary': '#E7C184',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#5F4414',
+        'dark-on-secondary-container': '#FFDEAD',
+        'dark-tertiary': '#ACEBFF',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#1FD7FD',
+        'dark-on-tertiary-container': '#001F27',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E3E2E7',
+        'dark-on-surface-variant': '#B8B6BD',
+        'dark-outline': '#8E8D94',
+        'dark-outline-variant': '#343439',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500;600&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    
+    <!-- Minimalist Top Progress Header -->
+    <header class="px-lg pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Volver al paso anterior" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-amber-glow tabular-nums">Paso 2 de 3</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+        <div class="h-full w-2/3 rounded-full bg-amber-glow"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg flex flex-col gap-xl pb-2xl">
+      
+      <!-- Intro -->
+      <section class="flex flex-col gap-xs">
+        <h1 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface dark:text-dark-on-surface text-balance">
+          ¿Qué te interesa aprender?
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Elige 2 o más áreas para que Lumi te sugiera roadmaps y ejemplos a tu medida.
+        </p>
+      </section>
+
+      <!-- Interests Cloud -->
+      <section class="flex flex-col gap-md">
+        <div id="interests-cloud" class="flex flex-wrap gap-sm">
+          <!-- Selected: Programación -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="interest-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-amber-glow text-on-amber-glow border border-amber-glow transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">code</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Programación</span>
+          </button>
+
+          <!-- Unselected: Negocios -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="interest-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Negocios</span>
+          </button>
+
+          <!-- Unselected: Ciencias -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="interest-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ciencias</span>
+          </button>
+
+          <!-- Selected: Diseño -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="interest-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-amber-glow text-on-amber-glow border border-amber-glow transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">palette</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Diseño</span>
+          </button>
+
+          <!-- Unselected: Idiomas -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="interest-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Idiomas</span>
+          </button>
+
+          <!-- Selected: Matemáticas -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="interest-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-amber-glow text-on-amber-glow border border-amber-glow transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">calculate</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Matemáticas</span>
+          </button>
+
+          <!-- Unselected: Historia -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="interest-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">history_edu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Historia</span>
+          </button>
+
+          <!-- Unselected: Inteligencia Artificial -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="interest-chip inline-flex items-center gap-sm px-md py-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Inteligencia Artificial</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Selected count helper -->
+      <section class="p-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-md">
+        <span class="material-symbols-outlined text-headline-md text-amber-glow" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+        <p id="selected-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          3 intereses seleccionados. Podrás agregar cualquier otro tema más adelante.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Primary CTA -->
+    <footer class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-t border-light-outline-variant dark:border-dark-outline-variant px-lg py-md">
+      <div class="max-w-md mx-auto">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-xl bg-amber-glow text-on-amber-glow font-label transition-transform duration-state-change ease-state-change active:scale-95">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Continuar</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const summaryEl = document.getElementById('selected-summary');
+    const chips = document.querySelectorAll('.interest-chip');
+    function updateSummary() {
+      const count = document.querySelectorAll('.interest-chip[aria-pressed="true"]').length;
+      summaryEl.textContent = `${count} intereses seleccionados. Podrás agregar cualquier otro tema más adelante.`;
+    }
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const isSelected = chip.getAttribute('aria-pressed') === 'true';
+        chip.setAttribute('aria-pressed', String(!isSelected));
+        if (!isSelected) {
+          chip.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+          chip.classList.add('bg-amber-glow', 'text-on-amber-glow', 'border-amber-glow');
+        } else {
+          chip.classList.remove('bg-amber-glow', 'text-on-amber-glow', 'border-amber-glow');
+          chip.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+        }
+        updateSummary();
+      });
+    });
+  </script>
+
+
+</body></html>
