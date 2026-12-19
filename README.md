@@ -1,23 +1,29 @@
 # LampAcademy
 
-![Banner de LampAcademy mostrando el camino de aprendizaje gamificado, onda de voz y la mascota](docs/assets/banner.jpg)
+![Banner de LampAcademy: la mascota Lumi saludando junto al camino de aprendizaje, audio y logros](docs/assets/banner.jpg)
 
-Asistente web de aprendizaje gamificado (desktop y móvil) construido para el **ElevenCreative BuildNight**. Combina rutas personalizadas por tema, micro-lecciones con quizzes, progreso por nodos y tutoría con voz mediante **ElevenLabs**.
+**Aprender cualquier cosa, un nodo a la vez.** LampAcademy (Lumi) es un asistente de aprendizaje gamificado de escritorio y móvil, construido para el **ElevenCreative BuildNight**. Elegís qué querés aprender y con qué objetivo, y la app te arma una ruta camino a los nodos: te habla con la **Voz del Maestro IA**, te evalúa con quizzes y te acompaña hasta completar cada meta.
 
-## Características principales
+## Cómo funciona
 
-- **Configuración inicial personalizada:** selección de la **Voz del Maestro IA** (ElevenLabs, OpenAI o Edge; tono Cálido, Enérgico o Sereno; velocidad `0.9x`, `1.0x` o `1.2x` con vista previa), perfil y edad, intereses y meta diaria de estudio.
-- **Creación de rutas a medida:** genera un camino de aprendizaje para cualquier tema eligiendo entre **objetivo corto** o **meta larga**, con sugerencias basadas en los temas que vienes investigando y tus intereses.
-- **Camino de aprendizaje interactivo:** nodos secuenciales (completados, lección activa, bloqueados y cofre de recompensa), anillo de meta diaria, racha y XP.
-- **Micro-lecciones con quiz y voz:** preguntas con pistas guiadas que puedes escuchar con la voz elegida, retroalimentación inmediata y desbloqueo automático del siguiente nodo.
-- **Biblioteca y logros:** separa las rutas activas de las completadas al 100%, guarda tu biblioteca personal y desbloquea medallas al avanzar.
-- **Persistencia local:** guarda perfil, preferencias de voz, progreso y biblioteca en `localStorage` sin necesidad de registro.
+1. **Conocé a Lumi:** elegís tu **Voz del Maestro** (ElevenLabs, OpenAI o Edge — tono Cálido, Enérgico o Sereno, velocidad `0.9x` / `1.0x` / `1.2x`), tu perfil, intereses y meta diaria de estudio.
+2. **Decí qué querés aprender:** un **objetivo corto** o una **meta larga**, y la app te sugiere temas a partir de lo que venís investigando.
+3. **Caminá la ruta:** nodos secuenciales estilo Duolingo — completado, lección activa, bloqueado y cofre de recompensa — con anillo de meta diaria, racha y XP.
+4. **Micro-lecciones con voz y quiz:** escuchás la pregunta, respondés, recibís feedback inmediato y desbloqueás el nodo siguiente.
+5. **Biblioteca y logros:** las rutas activas y las completadas al 100% se guardan en tu biblioteca personal, junto a las medallas que vas desbloqueando.
+
+## La Voz del Maestro IA
+
+- **Proveedores:** ElevenLabs, OpenAI y Edge — el mismo asistente con distinto tono y ritmo.
+- **Vista previa antes de elegir**, para que el maestro suene como querés.
+- **Degradación limpia:** si no hay API key configurada, la app sigue funcionando en modo texto o con la voz del navegador (`/api/tts` responde 503 y la UI cae a texto).
 
 ## Stack
 
 - **Frontend:** React, TypeScript, Vite y Tailwind CSS
 - **Gestor de paquetes:** `pnpm`
 - **Voz:** proxy `/api/tts` para ElevenLabs (con degradación automática a texto o voz del navegador si no hay API key)
+- **Persistencia:** `localStorage` (sin registro)
 
 ## Instalación y uso local
 
@@ -59,8 +65,8 @@ src/
   services/        # Generador de roadmaps y cliente de voz
   state/           # Estado global y persistencia en localStorage
   types/           # Tipos de dominio
-web/               # Pantallas desktop de referencia
-mobile/            # Pantallas móviles de referencia
+web/               # Pantallas desktop de referencia (1a→6)
+mobile/            # Pantallas móviles de referencia (1a→6)
 ```
 
 ## Sistema de diseño
@@ -74,3 +80,8 @@ mobile/            # Pantallas móviles de referencia
 
 - Pestaña conversacional del agente de voz con ElevenLabs para practicar quizzes en diálogo continuo.
 - Integración opcional de generación dinámica de rutas y quizzes con LLM.
+- Sincronización con Supabase (auth + tablas de perfiles, rutas y progreso) manteniendo `localStorage` como fallback offline.
+
+---
+
+**Build Night · ElevenCreative** — hecho para aprender en compañía. 🪄
