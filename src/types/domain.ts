@@ -39,7 +39,7 @@ export interface QuizOption {
 export interface QuizQuestion {
   prompt: string;
   formula?: string;
-  lumiHint: string;
+  lampHint: string;
   options: QuizOption[];
   explanation: string;
   xpReward: number;

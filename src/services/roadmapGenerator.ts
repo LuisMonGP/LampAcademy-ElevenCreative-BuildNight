@@ -55,7 +55,7 @@ function buildDeterministicNodes(topic: string, goalType: RoadmapGoalType, idPre
     {
       title: `Concepto clave de ${topic}`,
       prompt: `Al empezar con ${topic}, ¿cuál es el mejor primer paso?`,
-      lumiHint: 'Domina primero los fundamentos antes de avanzar a casos complejos.',
+      lampHint: 'Domina primero los fundamentos antes de avanzar a casos complejos.',
       options: [
         { id: 'a', label: 'Entender la idea central y un ejemplo simple', isCorrect: true },
         { id: 'b', label: 'Memorizar fórmulas aisladas sin contexto', isCorrect: false },
@@ -69,7 +69,7 @@ function buildDeterministicNodes(topic: string, goalType: RoadmapGoalType, idPre
     {
       title: `Práctica guiada`,
       prompt: `¿Qué estrategia consolida mejor lo aprendido en ${topic}?`,
-      lumiHint: 'La práctica activa supera a la relectura pasiva.',
+      lampHint: 'La práctica activa supera a la relectura pasiva.',
       options: [
         { id: 'a', label: 'Leer dos veces sin hacer ejercicios', isCorrect: false },
         { id: 'b', label: 'Resolver mini-retos y explicar la solución', isCorrect: true },
@@ -86,7 +86,7 @@ function buildDeterministicNodes(topic: string, goalType: RoadmapGoalType, idPre
     {
       title: `Errores comunes`,
       prompt: `¿Por qué es útil revisar errores frecuentes al estudiar ${topic}?`,
-      lumiHint: 'Detectar trampas típicas ahorra tiempo en evaluaciones.',
+      lampHint: 'Detectar trampas típicas ahorra tiempo en evaluaciones.',
       options: [
         { id: 'a', label: 'Permite corregir modelos mentales temprano', isCorrect: true },
         { id: 'b', label: 'No aporta valor práctico', isCorrect: false },
@@ -100,7 +100,7 @@ function buildDeterministicNodes(topic: string, goalType: RoadmapGoalType, idPre
     {
       title: `Aplicación real`,
       prompt: `¿Cómo conectar ${topic} con un proyecto o caso real?`,
-      lumiHint: 'Relaciona el tema con un problema tangible de tu carrera o día a día.',
+      lampHint: 'Relaciona el tema con un problema tangible de tu carrera o día a día.',
       options: [
         { id: 'a', label: 'Ignorando el contexto de uso', isCorrect: false },
         { id: 'b', label: 'Aplicándolo en un mini-caso medible', isCorrect: true },
@@ -125,7 +125,7 @@ function buildDeterministicNodes(topic: string, goalType: RoadmapGoalType, idPre
     estimatedMinutes: 3,
     quiz: {
       prompt: `Reto final de ${topic}: ¿cuál es el hábito que mantiene tu progreso?`,
-      lumiHint: 'Piensa en constancia diaria de micro-sesiones.',
+      lampHint: 'Piensa en constancia diaria de micro-sesiones.',
       options: [
         { id: 'a', label: 'Sesiones cortas y consistentes cada día', isCorrect: true },
         { id: 'b', label: 'Aplazar todo hasta el último día', isCorrect: false },
@@ -147,7 +147,7 @@ function buildDeterministicNodes(topic: string, goalType: RoadmapGoalType, idPre
       estimatedMinutes: tpl.estimatedMinutes,
       quiz: {
         prompt: tpl.prompt,
-        lumiHint: tpl.lumiHint,
+        lampHint: tpl.lampHint,
         options: tpl.options,
         explanation: tpl.explanation,
         xpReward: tpl.xpReward,

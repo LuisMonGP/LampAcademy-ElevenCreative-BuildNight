@@ -18,8 +18,8 @@ export function PathNode({ node, state, offsetClass, onStart }: PathNodeProps) {
         <div className="absolute left-2 sm:left-10 flex flex-col items-center gap-xs">
           <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-light-surface-container dark:bg-dark-surface-container border-2 border-amber-glow/50 overflow-hidden">
             <img
-              src="/assets/lumi-mascot.png"
-              alt="Lumi animándote en tu lección actual"
+              src="/assets/lamp-mascot.png"
+              alt="Lamp animándote en tu lección actual"
               className="w-full h-full object-cover"
             />
           </div>

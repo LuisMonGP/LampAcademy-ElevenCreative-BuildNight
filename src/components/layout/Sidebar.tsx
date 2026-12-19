@@ -31,7 +31,7 @@ export function Sidebar({
           <div className="flex items-center gap-sm">
             <span className="w-3 h-3 rounded-full bg-amber-glow" />
             <span className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
-              Lumi IA
+              Lamp IA
             </span>
           </div>
           <button

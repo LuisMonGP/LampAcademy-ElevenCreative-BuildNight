@@ -42,7 +42,7 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
           <div className="flex items-center gap-sm shrink-0">
             <span className="w-3 h-3 rounded-full bg-amber-glow" />
             <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-              Lumi IA
+              Lamp IA
             </span>
           </div>
 
@@ -65,7 +65,7 @@ export function OnboardingScreen({ onFinish }: OnboardingScreenProps) {
             value={profile.voice}
             onChange={updateVoicePreference}
             title="Voz del Maestro IA"
-            subtitle="Antes de empezar, elige cómo te hablará Lumi durante tus sesiones y quizzes."
+            subtitle="Antes de empezar, elige cómo te hablará Lamp durante tus sesiones y quizzes."
             primaryActionLabel="Continuar"
             onPrimaryAction={() => setStep('age')}
           />

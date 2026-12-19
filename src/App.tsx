@@ -9,7 +9,7 @@ import { RoadmapsLibraryScreen } from './screens/RoadmapsLibraryScreen';
 import { AppProvider, useAppState } from './state/AppContext';
 import type { AppTab, LessonNode, ThemeMode } from './types/domain';
 
-function LumiApp() {
+function LampApp() {
   const { workspace, activeRoadmap, setActiveRoadmap, markExplorerVisited } = useAppState();
   const [activeTab, setActiveTab] = useState<AppTab>('path');
   const [activeLessonNode, setActiveLessonNode] = useState<LessonNode | null>(null);
@@ -95,7 +95,7 @@ function LumiApp() {
 export function App() {
   return (
     <AppProvider>
-      <LumiApp />
+      <LampApp />
     </AppProvider>
   );
 }

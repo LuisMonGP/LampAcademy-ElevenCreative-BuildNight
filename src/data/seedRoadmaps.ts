@@ -22,7 +22,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: '¿Qué representa geométricamente la integral definida ∫ₐᵇ f(x) dx para f(x) ≥ 0?',
           formula: '∫ₐᵇ f(x) dx',
-          lumiHint: 'Piensa en sumar rectángulos cada vez más delgados bajo la gráfica.',
+          lampHint: 'Piensa en sumar rectángulos cada vez más delgados bajo la gráfica.',
           options: [
             { id: 'a', label: 'El área bajo la curva entre a y b', isCorrect: true },
             { id: 'b', label: 'La pendiente en el punto medio', isCorrect: false },
@@ -43,7 +43,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: '¿Qué sucede con una suma de Riemann cuando el ancho Δx tiende a 0?',
           formula: 'lim (n→∞) Σ f(xᵢ*) Δx',
-          lumiHint: 'Más rectángulos implican menor error respecto a la curva real.',
+          lampHint: 'Más rectángulos implican menor error respecto a la curva real.',
           options: [
             { id: 'a', label: 'Tiende a cero', isCorrect: false },
             { id: 'b', label: 'Converge a la integral definida', isCorrect: true },
@@ -64,7 +64,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: 'Para resolver la integral siguiente, ¿qué conviene elegir como u?',
           formula: '∫ x · eˣ dx',
-          lumiHint: 'Usa la regla ILATE: elige como u la función que se simplifica al derivar.',
+          lampHint: 'Usa la regla ILATE: elige como u la función que se simplifica al derivar.',
           options: [
             { id: 'a', label: 'u = x', isCorrect: true },
             { id: 'b', label: 'u = eˣ', isCorrect: false },
@@ -85,7 +85,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: 'En ∫ 2x · cos(x²) dx, ¿cuál es la sustitución u más conveniente?',
           formula: '∫ 2x · cos(x²) dx',
-          lumiHint: 'Busca una expresión interna cuya derivada ya aparezca multiplicando.',
+          lampHint: 'Busca una expresión interna cuya derivada ya aparezca multiplicando.',
           options: [
             { id: 'a', label: 'u = cos(x)', isCorrect: false },
             { id: 'b', label: 'u = x²', isCorrect: true },
@@ -106,7 +106,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: 'Reto final del módulo: ¿cuál es la antiderivada de 3x²?',
           formula: '∫ 3x² dx',
-          lumiHint: 'Aplica la regla de la potencia: suma 1 al exponente y divide por el nuevo exponente.',
+          lampHint: 'Aplica la regla de la potencia: suma 1 al exponente y divide por el nuevo exponente.',
           options: [
             { id: 'a', label: 'x³ + C', isCorrect: true },
             { id: 'b', label: '6x + C', isCorrect: false },
@@ -138,7 +138,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: '¿Qué cláusula especifica las columnas que deseas recuperar?',
           formula: 'SELECT nombre FROM usuarios;',
-          lumiHint: 'Va siempre al inicio de una consulta de lectura.',
+          lampHint: 'Va siempre al inicio de una consulta de lectura.',
           options: [
             { id: 'a', label: 'SELECT', isCorrect: true },
             { id: 'b', label: 'WHERE', isCorrect: false },
@@ -159,7 +159,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: '¿Cuál es el operador correcto para comprobar un rango inclusivo en SQL?',
           formula: 'WHERE edad ___ 18 AND 25',
-          lumiHint: 'Piensa en una palabra en inglés que significa "entre".',
+          lampHint: 'Piensa en una palabra en inglés que significa "entre".',
           options: [
             { id: 'a', label: 'IN', isCorrect: false },
             { id: 'b', label: 'BETWEEN', isCorrect: true },
@@ -180,7 +180,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: '¿Qué filas devuelve un INNER JOIN entre dos tablas?',
           formula: 'FROM A INNER JOIN B ON A.id = B.a_id',
-          lumiHint: 'Solo las que tienen pareja en ambos lados.',
+          lampHint: 'Solo las que tienen pareja en ambos lados.',
           options: [
             { id: 'a', label: 'Todas las de la tabla izquierda', isCorrect: false },
             { id: 'b', label: 'Solo las que coinciden en ambas tablas', isCorrect: true },
@@ -201,7 +201,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: '¿Qué función de agregación cuenta cuántas filas hay en un grupo?',
           formula: 'SELECT ___(*) FROM pedidos;',
-          lumiHint: 'Es la función estándar para conteos.',
+          lampHint: 'Es la función estándar para conteos.',
           options: [
             { id: 'a', label: 'COUNT', isCorrect: true },
             { id: 'b', label: 'SUM', isCorrect: false },
@@ -234,7 +234,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         quiz: {
           prompt: '¿Qué diferencia al interés compuesto del interés simple?',
           formula: 'VF = VP · (1 + r)ⁿ',
-          lumiHint: 'Los intereses también generan intereses.',
+          lampHint: 'Los intereses también generan intereses.',
           options: [
             { id: 'a', label: 'Calcula interés sobre capital + intereses acumulados', isCorrect: true },
             { id: 'b', label: 'Solo aplica a préstamos cortos', isCorrect: false },
@@ -254,7 +254,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         estimatedMinutes: 4,
         quiz: {
           prompt: 'En la regla 50/30/20, ¿qué representa el 20%?',
-          lumiHint: 'Es la parte pensada para tu futuro financiero.',
+          lampHint: 'Es la parte pensada para tu futuro financiero.',
           options: [
             { id: 'a', label: 'Entretenimiento', isCorrect: false },
             { id: 'b', label: 'Ahorro e inversión', isCorrect: true },
@@ -274,7 +274,7 @@ export const SEED_ROADMAPS: Roadmap[] = [
         estimatedMinutes: 3,
         quiz: {
           prompt: '¿Qué es un fondo de emergencia?',
-          lumiHint: 'Piensa en liquidez inmediata ante imprevistos.',
+          lampHint: 'Piensa en liquidez inmediata ante imprevistos.',
           options: [
             { id: 'a', label: 'Una reserva líquida para imprevistos', isCorrect: true },
             { id: 'b', label: 'Una inversión de alto riesgo', isCorrect: false },

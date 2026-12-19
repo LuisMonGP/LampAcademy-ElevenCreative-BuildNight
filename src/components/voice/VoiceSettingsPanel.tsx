@@ -55,7 +55,7 @@ export function VoiceSettingsPanel({
   value,
   onChange,
   title = 'Voz del Maestro IA',
-  subtitle = 'Selecciona el proveedor de síntesis de voz, el estilo y la velocidad de tu tutor Lumi.',
+  subtitle = 'Selecciona el proveedor de síntesis de voz, el estilo y la velocidad de tu tutor Lamp.',
   primaryActionLabel,
   onPrimaryAction,
   showSavedBanner = false,
@@ -211,8 +211,8 @@ export function VoiceSettingsPanel({
             <div className="flex items-center gap-md">
               <div className="w-16 h-16 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-amber-glow/40 overflow-hidden shrink-0">
                 <img
-                  src="/assets/lumi-mascot.png"
-                  alt="Lumi maestro IA"
+                  src="/assets/lamp-mascot.png"
+                  alt="Lamp maestro IA"
                   className="w-full h-full object-cover"
                 />
               </div>

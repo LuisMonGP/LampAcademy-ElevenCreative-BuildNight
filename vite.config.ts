@@ -7,7 +7,7 @@ const VOICE_ID_PATTERN = /^[a-zA-Z0-9]{10,40}$/;
 
 function elevenLabsProxyPlugin(): Plugin {
   return {
-    name: 'lumi-elevenlabs-tts-proxy',
+    name: 'lamp-elevenlabs-tts-proxy',
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), '');
       const apiKey = env.ELEVENLABS_API_KEY || '';

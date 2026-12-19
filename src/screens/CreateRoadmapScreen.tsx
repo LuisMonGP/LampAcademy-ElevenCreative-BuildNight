@@ -38,8 +38,8 @@ export function CreateRoadmapScreen({ onRoadmapCreated }: CreateRoadmapScreenPro
           <div className="relative shrink-0">
             <div className="w-28 h-28 lg:w-36 lg:h-36 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-amber-glow/40 p-xs overflow-hidden flex items-center justify-center">
               <img
-                src="/assets/lumi-mascot.png"
-                alt="Lumi, tu compañero de aprendizaje IA"
+                src="/assets/lamp-mascot.png"
+                alt="Lamp, tu compañero de aprendizaje IA"
                 className="w-full h-full object-cover rounded-full"
               />
             </div>

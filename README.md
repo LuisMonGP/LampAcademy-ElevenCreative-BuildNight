@@ -1,12 +1,12 @@
 # LampAcademy
 
-![Banner de LampAcademy: la mascota Lumi saludando junto al camino de aprendizaje, audio y logros](docs/assets/banner.jpg)
+![Banner de LampAcademy: la mascota Lamp saludando junto al camino de aprendizaje, audio y logros](docs/assets/banner.jpg)
 
-**Aprender cualquier cosa, un nodo a la vez.** LampAcademy (Lumi) es un asistente de aprendizaje gamificado de escritorio y móvil, construido para el **ElevenCreative BuildNight**. Elegís qué querés aprender y con qué objetivo, y la app te arma una ruta camino a los nodos: te habla con la **Voz del Maestro IA**, te evalúa con quizzes y te acompaña hasta completar cada meta.
+**Aprender cualquier cosa, un nodo a la vez.** LampAcademy (Lamp) es un asistente de aprendizaje gamificado de escritorio y móvil, construido para el **ElevenCreative BuildNight**. Elegís qué querés aprender y con qué objetivo, y la app te arma una ruta camino a los nodos: te habla con la **Voz del Maestro IA**, te evalúa con quizzes y te acompaña hasta completar cada meta.
 
 ## Cómo funciona
 
-1. **Conocé a Lumi:** elegís tu **Voz del Maestro** (ElevenLabs, OpenAI o Edge — tono Cálido, Enérgico o Sereno, velocidad `0.9x` / `1.0x` / `1.2x`), tu perfil, intereses y meta diaria de estudio.
+1. **Conocé a Lamp:** elegís tu **Voz del Maestro** (ElevenLabs, OpenAI o Edge — tono Cálido, Enérgico o Sereno, velocidad `0.9x` / `1.0x` / `1.2x`), tu perfil, intereses y meta diaria de estudio.
 2. **Decí qué querés aprender:** un **objetivo corto** o una **meta larga**, y la app te sugiere temas a partir de lo que venís investigando.
 3. **Caminá la ruta:** nodos secuenciales estilo Duolingo — completado, lección activa, bloqueado y cofre de recompensa — con anillo de meta diaria, racha y XP.
 4. **Micro-lecciones con voz y quiz:** escuchás la pregunta, respondés, recibís feedback inmediato y desbloqueás el nodo siguiente.

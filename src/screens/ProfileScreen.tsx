@@ -16,8 +16,8 @@ export function ProfileScreen({ onRestartOnboarding }: ProfileScreenProps) {
         <div className="flex items-center gap-md">
           <div className="w-16 h-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-amber-glow/50 overflow-hidden shrink-0">
             <img
-              src="/assets/lumi-mascot.png"
-              alt="Avatar Lumi"
+              src="/assets/lamp-mascot.png"
+              alt="Avatar Lamp"
               className="w-full h-full object-cover"
             />
           </div>

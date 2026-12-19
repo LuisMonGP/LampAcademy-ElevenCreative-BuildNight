@@ -34,7 +34,7 @@ export function MicroLessonScreen({
 
   async function handleSpeakHint() {
     setVoiceNote(null);
-    const result = await voiceService.speak(node.quiz.lumiHint, workspace.profile.voice);
+    const result = await voiceService.speak(node.quiz.lampHint, workspace.profile.voice);
     if (result.mode === 'text') {
       setVoiceNote(result.message ?? 'Modo texto activo.');
     }
@@ -104,23 +104,23 @@ export function MicroLessonScreen({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-xl items-start">
-            {/* Left: Lumi hint + optional formula */}
+            {/* Left: Lamp hint + optional formula */}
             <div className="md:col-span-5 flex flex-col gap-md">
               <section className="p-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-md">
                 <div className="flex items-center gap-md">
                   <div className="w-16 h-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-amber-glow/50 overflow-hidden shrink-0">
                     <img
-                      src="/assets/lumi-mascot.png"
-                      alt="Lumi dándote una pista"
+                      src="/assets/lamp-mascot.png"
+                      alt="Lamp dándote una pista"
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex flex-col gap-xs">
                     <span className="font-label text-label-sm text-amber-glow uppercase tracking-wider">
-                      Pista de Lumi
+                      Pista de Lamp
                     </span>
                     <p className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-                      {node.quiz.lumiHint}
+                      {node.quiz.lampHint}
                     </p>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export function MicroLessonScreen({
                     <p className="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
                       {isCorrect
                         ? node.quiz.explanation
-                        : `Pista de Lumi: ${node.quiz.lumiHint}`}
+                        : `Pista de Lamp: ${node.quiz.lampHint}`}
                     </p>
                   </div>
                 </div>
